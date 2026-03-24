@@ -13,20 +13,25 @@ export async function analyzeTrafficViolations(base64Image, apiKey) {
   const mimeType = base64Image.split(';')[0].split(':')[1] || 'image/jpeg';
 
   const prompt = `
-You are an expert AI Traffic Police Analyst. Analyze this traffic camera image/frame.
-Identify all traffic violations occurring in the image. Be highly accurate.
-Look for:
-- Not wearing a helmet (on a motorcycle/scooter)
-- Riding or driving on the footpath/sidewalk
-- Wrong way driving
-- Red light violation
-- Triple riding on a two-wheeler
-- Talking on mobile phone while driving
-- No seatbelt
+YOU ARE A ZERO-TOLERANCE, HIGHLY ADVANCED ROAD SAFETY AI. 
+Analyze every single pixel of this traffic camera image. You MUST identify ANY AND ALL traffic violations. Do NOT be lenient. If a violation is even slightly visible, REPORT IT. 
+Your primary directive is 100% accuracy and maximum recall.
+
+Scan specifically for these infractions:
+1. No Helmet (on ANY two-wheeler, including pillion riders)
+2. Driving/Riding on Footpath or Sidewalk
+3. Wrong Way / Opposite direction driving
+4. Signal / Red Light jumping
+5. Overcrowded / Triple riding on bikes
+6. Using a mobile phone while driving
+7. No Seatbelt (if visible through windshield)
+8. Illegal parking (if blocking traffic/pedestrians)
+
+If there is ANY doubt, lean towards reporting the vehicle. 
 
 Return ONLY a valid JSON array of objects representing the violations.
 Your response MUST start with [ and end with ] and be parsable by JSON.parse. Do not include markdown codeblocks (\`\`\`json).
-If no violations are found, return an empty array: []
+If absolute perfection determines 0 violations exist, return an empty array: []
 
 For each violation, use this exact structure:
 {
