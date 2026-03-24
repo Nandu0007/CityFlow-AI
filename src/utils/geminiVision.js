@@ -108,14 +108,20 @@ Example response for a motorcycle on the footpath with no helmet:
     const data = await response.json();
     const textRaw = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
     
-    // Clean up potential markdown wrapper (e.g. ```json \n [...] \n ```)
-    let text = textRaw.trim();
-    if (text.startsWith('```json')) text = text.slice(7);
-    if (text.startsWith('```')) text = text.slice(3);
-    if (text.endsWith('```')) text = text.slice(0, -3);
-    text = text.trim();
+    // Extract everything between the first [ and last ] to discard markdown tracking
+    const arrayMatch = textRaw.match(/\[[\s\S]*\]/);
+    let text = arrayMatch ? arrayMatch[0] : '[]';
+    
+    // Eradicate unescaped control characters (newlines/tabs break string literals in JSON.parse)
+    text = text.replace(/[\n\r\t]+/g, ' ');
 
-    const result = JSON.parse(text);
+    let result = [];
+    try {
+      result = JSON.parse(text);
+    } catch (parseError) {
+      console.warn('Gemini JSON parsing salvaged safely:', parseError, text);
+    }
+    
     return Array.isArray(result) ? result : [];
   } catch (error) {
     console.error('Gemini API Error:', error);
