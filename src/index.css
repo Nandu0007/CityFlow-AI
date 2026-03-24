@@ -559,8 +559,7 @@ html, body, #root {
   from { opacity: 0; transform: rotateX(20deg) translateY(12px); }
   to   { opacity: 1; transform: rotateX(0) translateY(0); }
 }
-.flip-in { animation: flipIn 0.45s cubic-bezier(0.22,1,0.36,1) both; }
-perspective: 600px;
+.flip-in { animation: flipIn 0.45s cubic-bezier(0.22,1,0.36,1) both; perspective: 600px; }
 
 /* ── Elastic pop for KPI values ── */
 @keyframes elasticPop {
